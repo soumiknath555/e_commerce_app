@@ -180,9 +180,43 @@ class HomePage extends StatelessWidget {
 
                         ],
                       ),
-                    )
+                    ),
+                SizedBox(height: 20,),
+                
+                Row(
+                  children: [
+                    Text("Special For You",style: TextStyle(fontSize: 22,fontWeight: FontWeight.bold),),
+
+                    Spacer(),
+                    Text("See All",style: TextStyle(fontSize: 15,fontWeight: FontWeight.bold),)
                   ],
-                )
+                ),
+
+                GridView.builder(
+                    itemCount: 8,
+                    shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
+                    gridDelegate: (
+                    SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      mainAxisSpacing: 10,
+                      crossAxisSpacing: 10,)
+                    ),
+                    itemBuilder: (context,index){
+                      return Card(
+                        child: Container(
+                          width: 150,
+                          height: 300,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(11),
+                            image: DecorationImage(image: AssetImage("assets/images/shoes.png"),fit: BoxFit.cover),
+                          ),
+                        ),
+                      );
+                    })
+
+              ],
+            )
 
 
           ),
