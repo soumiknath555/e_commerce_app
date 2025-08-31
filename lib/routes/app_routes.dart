@@ -6,9 +6,9 @@ import 'package:flutter/cupertino.dart';
 import '../ui/dashboard/home_page.dart';
 import '../ui/dashboard/setting_page.dart';
 import '../ui/dashboard/which_list.dart';
-import '../ui/login_page.dart';
-import '../ui/register_page.dart';
-import '../ui/splash_page.dart';
+import '../ui/login/login_page.dart';
+import '../ui/sing_up/register_page.dart';
+import '../ui/splash/splash_page.dart';
 
 class AppRoutes {
 

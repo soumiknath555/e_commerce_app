@@ -1,7 +1,9 @@
+import 'package:ecomarce_app/data/constant/app_constant.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:async';
 
-import '../routes/app_routes.dart';
+import '../../routes/app_routes.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -14,8 +16,17 @@ class _SplashPageState extends State<SplashPage> {
   @override
   void initState() {
     super.initState();
-    Timer(const Duration(seconds: 3), () {
-      Navigator.pushReplacementNamed(context, AppRoutes.LOGIN_PAGE);
+    Timer(Duration(seconds: 3), () async {
+      SharedPreferences prefs = await SharedPreferences.getInstance();
+      String token = prefs.getString(AppConstant.KEY_USER_TOKEN) ?? ""; // ?? mark keno deoa holo ?
+      String nextPage = AppRoutes.LOGIN_PAGE;
+
+      if(token.isNotEmpty){
+        nextPage = AppRoutes.DASHBOARD_PAGE;
+      }
+
+
+      Navigator.pushReplacementNamed(context, nextPage);
     });
   }
 

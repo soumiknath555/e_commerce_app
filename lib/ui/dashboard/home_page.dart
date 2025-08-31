@@ -1,7 +1,24 @@
+import 'package:ecomarce_app/ui/dashboard/bloc/product_bloc.dart';
+import 'package:ecomarce_app/ui/dashboard/bloc/product_event.dart';
+import 'package:ecomarce_app/ui/dashboard/bloc/product_state.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<ProductBloc>().add(ProductFetchEvent());
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -182,7 +199,7 @@ class HomePage extends StatelessWidget {
                       ),
                     ),
                 SizedBox(height: 20,),
-                
+
                 Row(
                   children: [
                     Text("Special For You",style: TextStyle(fontSize: 22,fontWeight: FontWeight.bold),),
@@ -191,33 +208,54 @@ class HomePage extends StatelessWidget {
                     Text("See All",style: TextStyle(fontSize: 15,fontWeight: FontWeight.bold),)
                   ],
                 ),
+                SizedBox(height: 10,),
 
-                GridView.builder(
-                    itemCount: 8,
-                    shrinkWrap: true,
-                    physics: NeverScrollableScrollPhysics(),
-                    gridDelegate: (
-                    SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      mainAxisSpacing: 10,
-                      crossAxisSpacing: 10,)
-                    ),
-                    itemBuilder: (context,index){
-                      return Card(
-                        child: Container(
-                          width: 150,
-                          height: 300,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(11),
-                            image: DecorationImage(image: AssetImage("assets/images/shoes.png"),fit: BoxFit.cover),
+                BlocBuilder<ProductBloc , ProductState>(
+                  builder: (context , state) {
+                    if(state is ProductLoadingState) {
+                      return Center(child: CircularProgressIndicator(),);
+                    }
+
+                    if(state is ProductErrorState) {
+                      return Center(child: Text(state.errorMsg),);
+                    }
+                    if(state is ProductLoadedState) {
+                      return GridView.builder(
+                          itemCount: state.allProducts.length,
+                          shrinkWrap: true,
+                          physics: NeverScrollableScrollPhysics(),
+                          gridDelegate: (
+                              SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 2,
+                                mainAxisSpacing: 10,
+                                crossAxisSpacing: 10,)
                           ),
-                        ),
-                      );
-                    })
+                          itemBuilder: (context,index){
+                            return Card(
+                              child: Column(
+                                children: [
+                                  Container(
+                                    width:double.infinity,
+                                    height: 300,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(11),
+                                      image: DecorationImage(image: NetworkImage("${state.allProducts[index].image!}"),fit: BoxFit.cover),
+                                    ),
+                                  ),
+                                  Text("${state.allProducts[index].name!}"),
+                                  Text("${state.allProducts[index].price!}"),
+                                ],
+                              ),
+                            );
+                          });
+                    }
+
+                    return Container();
+                  }
+                )
 
               ],
             )
-
 
           ),
         ),
